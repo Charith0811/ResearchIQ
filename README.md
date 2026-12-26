@@ -22,11 +22,11 @@ Instead of manually searching through multiple websites and collecting informati
 
 ## 🛠️ Technology Stack
 
-- **Frontend:** [Add your frontend framework]
-- **Backend:** [Add your backend technology]
-- **AI Integration:** [Add your AI model/provider]
+- **Frontend:** Next.js + TypeScript
+- **Backend:** 	Next.js server-side API routes
+- **AI Integration:** You.com Inference Router
 - **Search API:** Tavily
-- **Database:** [Add your database]
+- **Database:** 	Supabase PostgreSQL
 - **Development Environment:** Google Antigravity
 - **Version Control:** Git and GitHub
 
