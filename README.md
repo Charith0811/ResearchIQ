@@ -1,40 +1,58 @@
-# ResearchIQ — AI-Powered Research Intelligence Platform
+# 🔍 ResearchIQ – AI-Powered Research Assistant
 
-ResearchIQ investigates complex questions using the **You.com Research API**, synthesizes structured multi-section reports, surfaces conflicting evidence, and links every inline citation to its verified source in the **Source Explorer**.
+**Research smarter. Discover faster. Make informed decisions.**
 
-## Features
+ResearchIQ is an AI-powered research assistant designed to simplify the process of researching complex topics. It helps users discover relevant information, explore multiple sources, and generate structured research insights through an intelligent AI-powered workflow.
 
-- **Research Dashboard (`/dashboard`)**: Query input, `Quick` / `Standard` / `Deep` depth selector, suggested topics, research statistics, and recent history.
-- **Research Workspace (`/workspace`)**: 5-stage pipeline indicator, structured report sections with evidence badges (`Confirmed Findings`, `Conflicting Claims`, `Unverified / Limitations`), clickable `[[1, 2]]` / `[1]` citations, **Source Explorer**, follow-up questions, report regeneration, and **Copy / Export .md / Export PDF**.
-- **History & Saved Reports (`/history`, `/saved`)**: Searchable history, bookmarking, deletion, and shareable links (`/share/[token]`).
-- **Settings (`/settings`)**: Default depth, export preferences, and live server-side API/database status.
-- **Security**: Server-side `POST /api/research` route with input validation, 16 KB payload limit, rate limiting, and zero client exposure of `YDC_API_KEY` or `SUPABASE_SERVICE_ROLE_KEY`.
+## 🚀 Project Overview
 
-## Local Development
+ResearchIQ aims to transform traditional research into a faster, smarter, and more organized experience.
 
-1. Install dependencies:
-   ```bash
-   npm install
-   ```
-2. Copy `.env.example` to `.env.local` and set `YDC_API_KEY` (and optionally Supabase variables):
-   ```bash
-   cp .env.example .env.local
-   ```
-3. Run the development server:
-   ```bash
-   npm run dev
-   ```
-4. Open [http://localhost:3000](http://localhost:3000).
+Instead of manually searching through multiple websites and collecting information, users can enter a research query and receive AI-assisted insights based on relevant information gathered from online sources.
 
-## Supabase Auth & Database Setup
+## ✨ Key Features
 
-1. Create a Supabase project and run [supabase/migrations/001_auth_and_research_tables.sql](supabase/migrations/001_auth_and_research_tables.sql) in the Supabase SQL Editor to create `profiles`, `research_sessions`, `research_reports`, `research_sources`, and `research_conversations` with Row Level Security policies and auto-profile creation trigger.
-2. Add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` to `.env.local` or Vercel Environment Variables.
-3. Session refresh and protected-route redirects (`/dashboard`, `/workspace`, `/history`, `/saved`, `/settings`) are handled by [src/proxy.ts](src/proxy.ts) (Next.js 16), and connectivity can be checked via `GET /api/supabase/health`.
+- 🔎 **Intelligent Search:** Search for information on different topics.
+- 🤖 **AI-Powered Research:** Generate meaningful insights from research results.
+- 🌐 **Web Information Retrieval:** Discover relevant information from online sources.
+- 📚 **Source-Based Research:** Organize information with source references.
+- 📊 **Structured Results:** Present research findings in a clean and readable format.
+- ⚡ **Time-Saving Workflow:** Reduce the effort required for preliminary research.
+- 💻 **User-Friendly Interface:** Simple and intuitive research experience.
 
-## Vercel Deployment Checklist
+## 🛠️ Technology Stack
 
-1. Push the repository to GitHub/GitLab/Bitbucket (ensure `.env.local` is ignored by `.gitignore`).
-2. Import the project into Vercel.
-3. Configure Environment Variables in Vercel Project Settings (`YDC_API_KEY`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, and optional `SUPABASE_SERVICE_ROLE_KEY`).
-4. Deploy (`vercel.json` configures `maxDuration: 60` for `src/app/api/research/route.ts`).
+- **Frontend:** [Add your frontend framework]
+- **Backend:** [Add your backend technology]
+- **AI Integration:** [Add your AI model/provider]
+- **Search API:** Tavily
+- **Database:** [Add your database]
+- **Development Environment:** Google Antigravity
+- **Version Control:** Git and GitHub
+
+## 🏗️ How It Works
+
+1. User enters a research question or topic.
+2. ResearchIQ processes the query.
+3. The search integration retrieves relevant online information.
+4. The AI component analyzes the collected information.
+5. Research findings are organized into structured results.
+6. Users can explore the findings and their source references.
+
+## 📂 Project Structure
+
+```text
+ResearchIQ/
+│
+├── public/
+├── src/
+│   ├── components/
+│   ├── pages/
+│   ├── services/
+│   └── assets/
+│
+├── backend/
+├── .env.example
+├── .gitignore
+├── package.json
+└── README.md
